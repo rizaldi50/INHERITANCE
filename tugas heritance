@@ -1,0 +1,26 @@
+class Armada:
+    def __init__(self, kode):
+        self.kode = kode
+
+    def status(self):
+        return f"Unit {self.kode} siap jalan"
+
+class Motor(Armada):
+    def info(self):
+        return f"{self.status()} | Jenis: Motor"
+
+class Mobil(Armada):
+    def info(self):
+        return f"{self.status()} | Jenis: Mobil"
+    
+class motorListrik(Armada):
+    def info(self):
+        return f"{self.status()} | Jenis: Motor Listrik"
+
+unit1 = Motor("MTR-01")
+unit2 = Mobil("MBL-02")
+unit3 = motorListrik("mlt-03")
+
+print(unit1.info())
+print(unit2.info())
+print(unit3.info())
