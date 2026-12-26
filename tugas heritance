@@ -1,26 +1,44 @@
 class Armada:
-    def __init__(self, kode):
+    def __init__(self, kode: str, kapasitas_kg: float):
         self.kode = kode
+        self.kapasitas_kg = kapasitas_kg
 
-    def status(self):
-        return f"Unit {self.kode} siap jalan"
+    def status(self) -> str:
+        return f"[{self.kode}] Armada siap | Kapasitas: {self.kapasitas_kg} kg"
 
-class Motor(Armada):
-    def info(self):
-        return f"{self.status()} | Jenis: Motor"
 
-class Mobil(Armada):
-    def info(self):
-        return f"{self.status()} | Jenis: Mobil"
-    
-class motorListrik(Armada):
-    def info(self):
-        return f"{self.status()} | Jenis: Motor Listrik"
+class MotorKurir(Armada):
+    def __init__(self, kode: str, kapasitas_kg: float, max_box: int):
+        super().__init__(kode, kapasitas_kg)
+        self.max_box = max_box
 
-unit1 = Motor("MTR-01")
-unit2 = Mobil("MBL-02")
-unit3 = motorListrik("mlt-03")
+    def status(self) -> str:
+        dasar = super().status()
+        return f"{dasar} | Jenis: Motor Kurir (maks. {self.max_box} box)"
 
-print(unit1.info())
-print(unit2.info())
-print(unit3.info())
+
+class MobilBox(Armada):
+    def __init__(self, kode: str, kapasitas_kg: float, ada_cooler: bool):
+        super().__init__(kode, kapasitas_kg)
+        self.ada_cooler = ada_cooler
+
+    def status(self) -> str:
+        cooler = "ada cooler" if self.ada_cooler else "tanpa cooler"
+        dasar = super().status()
+        return f"{dasar} | Jenis: Mobil Box ({cooler})"
+
+
+def main() -> None:
+    daftar_armada = [
+        MotorKurir("MTR-01", 25.0, 4),
+        MobilBox("BOX-02", 350.0, True),
+        MotorKurir("MTR-03", 20.0, 3),
+    ]
+
+    print("=== REKAP STATUS ARMADA ===")
+    for unit in daftar_armada:
+        print(unit.status())
+
+
+if __name__ == "__main__":
+    main()
